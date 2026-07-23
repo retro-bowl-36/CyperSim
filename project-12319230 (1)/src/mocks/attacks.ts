@@ -1,0 +1,151 @@
+export const attackModes = [
+  {
+    id: 'ddos',
+    name: 'DDoS Saldırısı',
+    icon: 'ri-radar-line',
+    description: 'Dağıtık hizmet engelleme',
+    color: 'primary',
+    logPrefix: 'DDOS',
+  },
+  {
+    id: 'portscan',
+    name: 'IP Tarama',
+    icon: 'ri-search-eye-line',
+    description: 'Açık IP Tara',
+    color: 'secondary',
+    logPrefix: 'SCAN',
+  },
+];
+
+export const fakeTargets = [
+  { ip: '192.168.1.104', hostname: 'db-server-01.internal', ports: '22, 80, 443, 3306, 8080' },
+  { ip: '10.0.0.55', hostname: 'web-prod-02.internal', ports: '80, 443, 3000, 8443' },
+  { ip: '172.16.0.23', hostname: 'api-gateway.internal', ports: '443, 8080, 9090' },
+  { ip: '192.168.5.78', hostname: 'auth-server.internal', ports: '22, 443, 636, 389' },
+  { ip: '10.10.10.42', hostname: 'cdn-cache-01.internal', ports: '80, 443, 1935' },
+  { ip: '203.0.113.15', hostname: 'mail-external.corp.com', ports: '25, 465, 587, 993' },
+  { ip: '198.51.100.88', hostname: 'vpn-gateway.corp.com', ports: '443, 1194, 500' },
+  { ip: '192.0.2.200', hostname: 'backup-nas.internal', ports: '22, 445, 873, 2049' },
+];
+
+export const fakeLogMessages: Record<string, string[]> = {
+  ddos: [
+    'SYN flood başlatıldı - hedef: {url}',
+    'Paket gönderiliyor... hedef: {url} | boyut: {size} bytes',
+    'Botnet düğümü #{node} bağlandı - hedef: {url}',
+    'Bant genişliği doygunluğu: %{percent} - {url}',
+    '{count} paket gönderildi - {url} yanıt vermiyor',
+    'Hedef sunucuda gecikme artıyor: {ms}ms - {url}',
+    'Katman 7 saldırısı başlatıldı - {url}',
+    'Yeni zombi cihaz eklendi: {target} | hedef: {url}',
+    'HTTP GET flood devam ediyor - {url} - {count} istek/sn',
+    'Hedef sunucu {percent}% paket kaybı yaşıyor - {url}',
+  ],
+  portscan: [
+    'Port taraması başlatıldı: {target}',
+    'Port {port} taranıyor...',
+    'Port {port}: AÇIK - servis: {service}',
+    'Port {port}: FİLTRELENMİŞ',
+    'Port {port}: KAPALI',
+    'OS fingerprint başlatıldı...',
+    'İşletim sistemi tespiti: {os}',
+    'Zafiyet taraması başlatılıyor...',
+    'CVE-{year}-{cve} kontrol ediliyor',
+    'Tarama tamamlandı: {open} açık port bulundu',
+  ],
+  bruteforce: [
+    'Brute force saldırısı başlatıldı: {target}',
+    'Kullanıcı adı listesi yükleniyor... ({count} kullanıcı)',
+    'Deneniyor: {username} / {password}',
+    'Parola listesinden {count} kombinasyon denendi',
+    'Hız: {speed} deneme/sn',
+    'Hesap kilitlenmesi tespit edildi - IP değiştiriliyor',
+    'Yeni proxy: {target} üzerinden devam ediliyor',
+    'İlerleme: %{percent} ({done}/{total})',
+    'Hash çözümleme: {hash}',
+    'Başarılı giriş: {username}@{target}',
+  ],
+  sqlinject: [
+    'SQL enjeksiyon testi başlatıldı: {target}',
+    'Parametre analizi: ?id=, ?page=, ?user=',
+    'Union-based injection deneniyor...',
+    'Sütun sayısı tespiti: {cols} sütun',
+    'Veritabanı türü: {db}',
+    'Tablo listesi çekiliyor: users, orders, payments',
+    'Hassas veri bulundu: {table} tablosu',
+    'Boolean-based blind injection...',
+    'Time-based blind injection - gecikme: {delay}s',
+    'Veri sızdırma başarılı: {rows} satır',
+  ],
+};
+
+export const fakeServices: Record<string, string> = {
+  '22': 'SSH',
+  '25': 'SMTP',
+  '80': 'HTTP',
+  '443': 'HTTPS',
+  '445': 'SMB',
+  '465': 'SMTPS',
+  '500': 'IKE',
+  '587': 'SMTP',
+  '636': 'LDAPS',
+  '873': 'Rsync',
+  '993': 'IMAPS',
+  '1194': 'OpenVPN',
+  '1935': 'RTMP',
+  '2049': 'NFS',
+  '3000': 'Grafana',
+  '3306': 'MySQL',
+  '3389': 'RDP',
+  '5432': 'PostgreSQL',
+  '6379': 'Redis',
+  '8080': 'HTTP-Alt',
+  '8443': 'HTTPS-Alt',
+  '9090': 'Prometheus',
+};
+
+export const fakeOS = [
+  'Ubuntu 22.04 LTS',
+  'CentOS 8 Stream',
+  'Debian 12 Bookworm',
+  'Windows Server 2022',
+  'RHEL 9.3',
+  'Arch Linux',
+  'FreeBSD 14.0',
+  'macOS Sonoma',
+];
+
+export const fakeUsers = [
+  'admin',
+  'root',
+  'user',
+  'guest',
+  'operator',
+  'sa',
+  'postgres',
+  'www-data',
+  'oracle',
+  'backup',
+];
+
+export const fakePasswords = [
+  'password123',
+  'admin2024',
+  'qwerty!@#',
+  'letmein',
+  '12345678',
+  'P@ssw0rd',
+  'changeme',
+  'secret1',
+  'welcome1',
+  'spring2024',
+];
+
+export const fakeDatabases = [
+  'MySQL 8.0.36',
+  'PostgreSQL 16.2',
+  'Microsoft SQL Server 2022',
+  'Oracle 19c',
+  'MariaDB 11.3',
+  'MongoDB 7.0',
+];
